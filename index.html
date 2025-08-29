@@ -5,7 +5,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>线速度计算</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        #container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
 
 <body>
@@ -37,7 +90,171 @@
         <br>
         <button onclick="command1Click()">计算</button>
     </div>
-    <script src="script.js"></script>
+    
+    <script>
+        // 初始化函数，在页面加载时调用
+        window.onload = function () {
+            const combo1 = document.getElementById('combo1');
+            const models = [
+                "US7-474H", "US7-636H", "US322H", "US394H", "US496H",
+                "B500", "US7-656/SKY", "US7-656H", "US598H"
+            ];
+            // 填充选择框选项
+            models.forEach((model, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = model;
+                combo1.appendChild(option);
+            });
+            // 锁定部分文本框
+            // document.getElementById('text1').disabled = true; // 移除禁用 text1
+            // document.getElementById('text2').disabled = true; // 移除禁用 text2
+            document.getElementById('text3').disabled = false; // 确保 text3 启用
+            document.getElementById('combo2').disabled = false; // 确保 combo2 启用
+            document.getElementById('text5').disabled = false; // 确保 text5 启用
+            document.getElementById('text6').disabled = false; // 确保 text6 启用
+
+            // 默认选择第一个选项
+            combo1.selectedIndex = 0;
+            combo1Click();
+        };
+
+        // 选择破碎型号的处理函数
+        function combo1Click() {
+            const combo1 = document.getElementById('combo1');
+            const text1 = document.getElementById('text1');
+            const text2 = document.getElementById('text2');
+            const text3 = document.getElementById('text3');
+            const combo2 = document.getElementById('combo2');
+            const text4 = document.getElementById('text4');
+            const B = 990;
+            text3.value = 50;
+            combo2.value = '';
+
+            switch (combo1.selectedIndex) {
+                case 0: // 474H
+                    text1.value = 1066;
+                    text2.value = 450;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '425, 335, 375, 450, 500';
+                    text4.value = B;
+                    break;
+                case 1: // 636H
+                    text1.value = 1483;
+                    text2.value = 600;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '450, 375, 475, 400';
+                    text4.value = B;
+                    break;
+                case 2: // 322H
+                    text1.value = 705;
+                    text2.value = 355;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '425, 530, 580';
+                    text4.value = B;
+                    break;
+                case 3: // 394H
+                    text1.value = 872;
+                    text2.value = 385;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '375, 450, 500, 530';
+                    text4.value = B;
+                    break;
+                case 4: // 496H
+                    text1.value = 1102;
+                    text2.value = 600;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '375, 450, 530, 580, 630';
+                    text4.value = B;
+                    break;
+                case 5: // B500
+                    text1.value = 444;
+                    text2.value = 200;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.value = 200;
+                    text4.value = 2990;
+                    text3.value = 35.965;
+                    combo2.disabled = false; // 改为可编辑
+                    break;
+                case 6: // US7-656/SKY
+                    text1.value = 1606;
+                    text2.value = 710;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '可输入合适值';
+                    text4.value = B;
+                    break;
+                case 7: // US7-656H
+                    text1.value = 1483; // 修改抛料头直径为 1483
+                    text2.value = 710;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '可输入合适值';
+                    text4.value = B;
+                    break;
+                case 8: // US598H
+                    text1.value = 1346.6;
+                    text2.value = 710;
+                    text3.disabled = false; // 改为可编辑
+                    combo2.disabled = false; // 改为可编辑
+                    combo2.placeholder = '可输入合适值';
+                    text4.value = B;
+                    break;
+            }
+        }
+
+        // 电机皮带轮直径输入变化的处理函数
+        function combo2Change() {
+            const combo2 = document.getElementById('combo2');
+            if (parseFloat(combo2.value) > 0) {
+                command1Click();
+            } else {
+                alert("请输入正确的皮带轮直径");
+            }
+        }
+
+        // 计算按钮点击的处理函数
+        function command1Click() {
+            const combo1 = document.getElementById('combo1');
+            const combo2 = document.getElementById('combo2');
+            const text1 = document.getElementById('text1');
+            const text2 = document.getElementById('text2');
+            const text3 = document.getElementById('text3');
+            const text4 = document.getElementById('text4');
+            const text5 = document.getElementById('text5');
+            const text6 = document.getElementById('text6');
+
+            if (combo1.value === "" || combo2.value === "") {
+                alert("请选择破碎型号和电机皮带轮直径");
+                return;
+            }
+
+            const pi = 3.1415926535;
+            const i = (parseFloat(text3.value) / 50) * parseFloat(text4.value); // 计算实际电机转速
+            const j = i / (parseFloat(text2.value) / parseFloat(combo2.value)); // 计算轴端转速
+            const k = ((parseFloat(text1.value) / 1000) * pi * j) / 60; // 计算抛料头线速度
+
+            text5.value = k.toFixed(2);
+            text6.value = Math.round(j);
+        }
+
+        // 频率输入变化的处理函数
+        function text3Change() {
+            const text3 = document.getElementById('text3');
+            const value = parseFloat(text3.value);
+            if (value >= 0 && value <= 100) {
+                command1Click();
+            } else {
+                alert("频率范围0~100Hz,请重新输入");
+                text3.value = "";
+            }
+        }
+    </script>
 </body>
 
 </html>
