@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线速度计算</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="container">
+        <h1>线速度计算</h1>
+        <label for="combo1">选择破碎型号：</label>
+        <select id="combo1" onchange="combo1Click()"></select>
+        <label for="text1">尖端直径mm：</label>
+        <input type="text" id="text1">
+        <br>
+        <label for="text2">轴端皮带轮直径mm：</label>
+        <input type="text" id="text2">
+        <br>
+        <label for="text3">频率Hz：</label>
+        <!-- 移除 max="50" 属性 -->
+        <input type="number" id="text3" min="0" onchange="text3Change()">
+        <br>
+        <label for="combo2">电机皮带轮直径mm：</label>
+        <input type="text" id="combo2" onchange="combo2Change()">
+        <br>
+        <label for="text4">电机转速rpm：</label>
+        <input type="text" id="text4">
+        <br>
+        <label for="text5">尖端线速度m/s：</label>
+        <input type="text" id="text5" readonly>
+        <br>
+        <label for="text6">轴端转速rpm：</label>
+        <input type="text" id="text6" readonly>
+        <br>
+        <button onclick="command1Click()">计算</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
